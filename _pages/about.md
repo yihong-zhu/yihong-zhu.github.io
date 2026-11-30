@@ -25,7 +25,7 @@ Research Interests
 - Physics-based surrogate modeling
 - Reduced-order modeling 
 
-
+<br><br>
 ![La Jolla Shores Beach 2025](/images/LaJollaShores.jpg){: .align-center style="width: 65%;"}
 
 *La Jolla Shores, San Diego, CA (2025)*
