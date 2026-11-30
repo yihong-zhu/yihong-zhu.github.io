@@ -26,7 +26,7 @@ Research Interests
 - Reduced-order modeling 
 
 
-![La Jolla Shores Beach 2025](/images/LaJollaShores.jpg){: .align-center style="width: 80%;"}
+![La Jolla Shores Beach 2025](/images/LaJollaShores.jpg){: .align-center style="width: 65%;"}
 
 *La Jolla Shores, San Diego, CA (2025)*
 {: style="text-align: center;"}
