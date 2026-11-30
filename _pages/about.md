@@ -7,9 +7,11 @@ redirect_from:
   - /about.html
 ---
 
-I am a Ph.D. student in Aeronautics & Astronautics at Stanford University, advised by Prof. [Charbel Farhat](https://en.wikipedia.org/wiki/Charbel_Farhat) in the [Farhat Research Group](https://web.stanford.edu/group/frg/). My research is in computational mechanics with a focus on reduced order modeling and digital twins. 
+I am a Ph.D. student in Aeronautics & Astronautics at Stanford University, advised by [Prof. Charbel Farhat](https://en.wikipedia.org/wiki/Charbel_Farhat) in the [Farhat Research Group](https://web.stanford.edu/group/frg/). My research lies in computational mechanics with a focus on reduced‑order modeling and digital twins.
 
-Before Stanford, I received my B.S. in Aerospace Engineering with a minor in Mathematics from UC San Diego in 2025. 
+Beyond research, I enjoy basketball, general aviation, and traveling. My favorite aircraft of all time is the [Concorde](https://en.wikipedia.org/wiki/Concorde).
+
+Before joining Stanford, I received my B.S. in Aerospace Engineering with a minor in Mathematics from the University of California, San Diego in 2025.
 
 Education
 ======
@@ -22,6 +24,8 @@ Research Interests
 - Computational mechanics (fluid and structural mechanics)
 - Physics-based surrogate modeling
 - Reduced Order Modeling. 
+
+[La Jolla Shores Beach 2025](/images/LaJollaShores.jpg)
 
 <!-- This is the front page of a website that is powered by the [Academic Pages template](https://github.com/academicpages/academicpages.github.io) and hosted on GitHub pages. [GitHub pages](https://pages.github.com) is a free service in which websites are built and hosted from code and data stored in a GitHub repository, automatically updating when a new commit is made to the repository. This template was forked from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/) created by Michael Rose, and then extended to support the kinds of content that academics have: publications, talks, teaching, a portfolio, blog posts, and a dynamically-generated CV. Incidentally, these same features make it a great template for anyone that needs to show off a professional template!
 
