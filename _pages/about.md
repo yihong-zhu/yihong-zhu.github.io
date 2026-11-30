@@ -7,23 +7,22 @@ redirect_from:
   - /about.html
 ---
 
-I am a Ph.D. student in Aeronautics & Astronautics at Stanford University, advised by [Prof. Charbel Farhat](https://en.wikipedia.org/wiki/Charbel_Farhat) in the [Farhat Research Group](https://web.stanford.edu/group/frg/). My research lies in computational mechanics with a focus on reduced‑order modeling and digital twins.
+I am a PhD student in Aeronautics & Astronautics at Stanford University, advised by [Prof. Charbel Farhat](https://en.wikipedia.org/wiki/Charbel_Farhat) in the [Farhat Research Group](https://web.stanford.edu/group/frg/). My research lies in computational mechanics with a focus on reduced-order modeling and digital twins.
 
 Beyond research, I enjoy basketball, general aviation, and traveling. My favorite aircraft of all time is the [Concorde](https://en.wikipedia.org/wiki/Concorde).
 
-Before joining Stanford, I received my B.S. in Aerospace Engineering with a minor in Mathematics from the University of California, San Diego in 2025.
-
 Education
 ======
-* Ph.D in Aeronautics & Astronautics, Stanford University, 2030 (expected)
-<!-- * M.S. in Jekyll, GitHub University, 2014 -->
-* B.S. in Aerospace Engineering, University of California - San Diego, 2025
+* Ph.D. in Aeronautics & Astronautics, Stanford University, 2030 (expected)
+<!-- * M.S. in Aeronautics & Astronautics, Stanford University, 2027 -->
+* B.S. in Aerospace Engineering, University of California San Diego, 2025
+  * <small>Minor in Mathematics</small>
 
 Research Interests
 ======
-- Computational mechanics (fluid and structural mechanics)
-- Physics-based surrogate modeling
-- Reduced-order modeling 
+* Computational mechanics (fluid and structural mechanics)
+* Physics-based surrogate modeling
+* Reduced-order modeling 
 
 <br><br>
 ![La Jolla Shores Beach 2025](/images/LaJollaShores.jpg){: .align-center style="width: 65%;"}
