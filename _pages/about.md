@@ -13,18 +13,18 @@ Beyond research, I enjoy basketball, general aviation, and traveling. My favorit
 
 Education
 ======
-* Ph.D. in Aeronautics & Astronautics, Stanford University, 2030 (expected)
-<!-- * M.S. in Aeronautics & Astronautics, Stanford University, 2027 -->
-* B.S. in Aerospace Engineering, University of California San Diego, 2025
-  * <small>Minor in Mathematics</small>
+- Ph.D. in Aeronautics & Astronautics, Stanford University, 2030 (expected)
+<!-- - M.S. in Aeronautics & Astronautics, Stanford University, 2027 -->
+- B.S. in Aerospace Engineering, University of California San Diego, 2025
+  <small>Minor in Mathematics</small>
 
 Research Interests
 ======
-* Computational mechanics (fluid and structural mechanics)
-* Physics-based surrogate modeling
-* Reduced-order modeling 
+- Computational mechanics (fluid and structural mechanics)
+- Physics-based surrogate modeling
+- Reduced-order modeling 
 
-<br><br>
+<br>
 ![La Jolla Shores Beach 2025](/images/LaJollaShores.jpg){: .align-center style="width: 65%;"}
 
 *La Jolla Shores, San Diego, CA (2025)*
