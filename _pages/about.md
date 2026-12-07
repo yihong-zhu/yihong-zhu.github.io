@@ -14,14 +14,20 @@ Beyond research, I enjoy basketball, general aviation, and traveling. My favorit
 Education
 ======
 <style>
-  .edu-grid { display: grid; grid-template-columns: max-content 1fr max-content; column-gap: 2em; row-gap: 0.4em; margin-bottom: 1.3em; }
-  .edu-year { text-align: right; white-space: nowrap; }
-  @media (max-width: 600px) {
+  .edu { container-type: inline-size; margin-bottom: 1.3em; }
+  .edu-grid { display: grid; grid-template-columns: max-content max-content 1fr; column-gap: 1.5em; row-gap: 0.4em; }
+  .edu-grid > div { white-space: nowrap; }
+  .edu-year { text-align: right; }
+  .edu-minor { font-style: italic; font-weight: normal; }
+  /* Too narrow for one-line rows: degree on its own line, school + years below */
+  @container (max-width: 42em) {
     .edu-grid { grid-template-columns: 1fr auto; column-gap: 1em; row-gap: 0; }
+    .edu-grid > div { white-space: normal; }
     .edu-degree { grid-column: 1 / -1; margin-top: 0.6em; font-weight: bold; }
+    .edu-year { white-space: nowrap; }
   }
 </style>
-<div class="edu-grid">
+<div class="edu"><div class="edu-grid">
   <div class="edu-degree">Ph.D. Aeronautics &amp; Astronautics</div>
   <div>Stanford University</div>
   <div class="edu-year">2025 – 2030 (Expected)</div>
@@ -30,10 +36,10 @@ Education
   <div>Stanford University</div>
   <div class="edu-year">2025 – 2027 (Expected)</div>
 
-  <div class="edu-degree">B.S. Aerospace Engineering<br><small>Minor in Mathematics</small></div>
+  <div class="edu-degree">B.S. Aerospace Engineering<br><small class="edu-minor">Minor in Mathematics</small></div>
   <div>University of California, San Diego</div>
   <div class="edu-year">2021 – 2025</div>
-</div>
+</div></div>
 
 Research Interests
 ======
