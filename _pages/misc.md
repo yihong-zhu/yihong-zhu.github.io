@@ -32,7 +32,7 @@ The Concorde is my favorite aircraft of all time. It was a turbojet-powered supe
 
 Its retirement was not due to a lack of engineering or technological capability, but rather due to a combination of factors including high operating costs, low passenger numbers, and the aftermath of the crash of Air France Flight 4590 in 2000. The Concorde remains an iconic milestone in aerospace engineering, representing a remarkable achievement and engineering excellence. It will be forever remembered as a symbol of speed and innovation in the aviation industry.
 
-协和客机是我长久以来的执念。在那个疯狂的年代，人类真的把“出发之前就抵达”的幻想送上天空。我相信未来总有一天，人类会再次实现超音速客机的商业化！人类不该被缓慢的音障所束缚，未来的天空应该是自由的、快速的、无拘无束的。
+协和客机是我长久以来的执念。在那个疯狂的年代，人类真的把“出发之前就抵达”的幻想送上天空。令人惋惜的是，这么一架具有划时代意义的飞机居然倒在了燃油经济性之下。明明技术上没有问题，却因为经济原因而退出历史舞台。我相信未来总有一天，人类会再次实现超音速客机的商业化。人类不该被缓慢的音障所束缚，未来的天空应该是自由的、快速的、无拘无束的。
 
 <figure style="display: block; width: 65%; margin: 2em auto;">
   <img src="/images/misc/concorde.jpg" alt="Me in front of Concorde">
@@ -44,7 +44,7 @@ Some of my most cherished memories from my undergraduate years at UCSD are from 
 
 Moreover, I had the opportunity to work alongside my best friends, which made the experience much more enjoyable and memorable. We spent countless hours in the lab, testing and refining our design, and it was incredibly satisfying to see we can make a functional aircraft from scratch. Overall, the model airplane project was a highlight of my undergraduate experience, and I will always look back on it with fondness and pride.
 
-本科阶段有太多珍贵的回忆，其中最让我难忘的就是大四那年的模型飞机设计与制作课程。我们从零开始设计并制作一架模型飞机，融合了我们本科阶段学过的所有知识和技能。看着我们自己设计的飞机从纸上变成现实，真的很有成就感。更重要的是，我有幸和我最好的朋友们一起完成这个项目，这让整个过程变得更加有趣和难忘。我们在实验室里度过了无数个小时，测试和改进我们的设计，看到我们从零开始制作出一架功能性的飞机，真的很令人满意。总的来说，模型飞机项目是我本科经历中的一个亮点，我将永远怀着喜悦和自豪回忆起它。
+本科阶段有太多珍贵的回忆，其中最让我难忘的就是大四那年的航模飞机设计与制作课程。我们从零开始设计并制作一架航模，融合我们本科阶段学过的所有知识和技能。看着我们自己设计的飞机从纸上变成现实，真的很有成就感。更重要的是，我有幸和我最好的朋友们一起完成这个项目，这让整个过程变得更加有趣和难忘。我们一起在熬过了无数个小时测试与改进我们的设计，看到我们从零开始制作出一架能飞的航模，真的很令人自豪！
 
 <figure style="display: block; width: 65%; margin: 2em auto;">
   <img src="/images/misc/modelAirplane.jpg" alt="Model Airplane">
