@@ -13,9 +13,9 @@ Beyond research, I enjoy basketball, general aviation, and traveling. My favorit
 
 Education
 ======
-- Ph.D. in Aeronautics & Astronautics, Stanford University, 2030 (expected)
-<!-- - M.S. in Aeronautics & Astronautics, Stanford University, 2027 -->
-- B.S. in Aerospace Engineering, University of California San Diego, 2025
+- Ph.D. in Aeronautics & Astronautics, Stanford University, 2025 - 2030 (Expected)
+- M.S. in Aeronautics & Astronautics, Stanford University, 2025 - 2027 (Expected)
+- B.S. in Aerospace Engineering, University of California San Diego, 2021 - 2025
   - <small>Minor in Mathematics</small>
   {: style="margin-top: 0;"}
 
