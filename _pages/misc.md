@@ -6,6 +6,7 @@ author_profile: true
 ---
 
 This section is just for fun, unrelated to work. 
+闲来无事，不聊科研
 
 ## Astrodynamics and Fluid Mechanics of Ocean Waves
 While attending UC San Diego, I frequently visited the beach and went stargazing. They allow me to calm myself amidst the stress of school and research. The sound of ocean waves crashing against the shore and the twinkling of stars in the night sky always bring me a sense of peace and tranquility. 
