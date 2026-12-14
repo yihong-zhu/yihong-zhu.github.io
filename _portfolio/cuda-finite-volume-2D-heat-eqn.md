@@ -11,18 +11,28 @@ A 2D explicit finite-volume solver for nonlinear heat conduction in silicon, wri
 The solver is verified against an analytical solution and benchmarked from 7K to 408K grid points.
 
 ## Problem and Method
-The solver integrates $$\frac{\partial u}{\partial t} = \nabla \cdot (\alpha(u) \nabla u)$$ with $$\alpha(u) = \alpha_{300} (300/u)^{4/3}$$, Selberherr's model for silicon, where $$\alpha_{300} = 8.8 \times 10^{-5}\ \text{m}^2/\text{s}$$.
-The domain is a $$1\ \text{m} \times 0.1\ \text{m}$$ plate with insulated walls, starting from a 100 K Gaussian hot spot on a 300 K background.
+The solver integrates 
+
+$$\frac{\partial u}{\partial t} = \nabla \cdot (\alpha(u) \nabla u) \qquad \alpha(u) = \alpha_{300} (300/u)^{4/3}$$
+
+using Selberherr's model for silicon, where $$\alpha_{300} = 8.8 \times 10^{-5}\ \text{m}^2/\text{s}$$.
+
+The domain is a $$1\ \text{m} \times 0.1\ \text{m}$$ plate with insulated walls, starting from a Gaussian hot spot on a 300 K background.
 Space is discretized in flux form on a cell-centered grid, with face diffusivities averaged from neighboring nodes, and time with forward Euler:
 
 $$u_{i,j}^{n+1} = u_{i,j}^n + \frac{\Delta t}{\Delta x^2}\left[\alpha_{i+\frac12,j}(u_{i+1,j}^n - u_{i,j}^n) - \alpha_{i-\frac12,j}(u_{i,j}^n - u_{i-1,j}^n)\right] + \frac{\Delta t}{\Delta y^2}\left[\alpha_{i,j+\frac12}(u_{i,j+1}^n - u_{i,j}^n) - \alpha_{i,j-\frac12}(u_{i,j}^n - u_{i,j-1}^n)\right]$$
 
-The time step is 80% of the stability limit $$\Delta t \le \frac{1}{2\alpha_\text{max}} \left(\frac{1}{\Delta x^2} + \frac{1}{\Delta y^2}\right)^{-1}$$.
+The time step is 80% of the stability limit 
 
-![Temperature field](/images/portfolio/cuda-heat-fvm/heat.gif)
+$$\Delta t = 0.8 \Delta t_\text{max} \qquad \Delta t_\text{max} = \frac{1}{2\alpha_\text{max}} \left(\frac{1}{\Delta x^2} + \frac{1}{\Delta y^2}\right)^{-1}$$
+
+<figure style="display: block; width: 100%; margin: 2em auto;">
+  <img src="/images/portfolio/cuda-heat-fvm/heat.gif" alt="2D-FVM-Nonlinear-Heat">
+  <figcaption style="text-align: center;"><em>Time evolution of the nonlinear heat equation; initial Gaussian hot spot is smeared out at steady state</em></figcaption>
+</figure>
 
 ## Implementation
-- **GPU:** one thread per grid point in double precision, with three kernels per step (diffusivity, fused flux and update, ghost cells) and two buffers swapped between steps.
+- **GPU:** one thread per grid point in double precision, with three kernels per step (diffusivity, fused flux and time stepping, BC enforcement) and two buffers swapped between steps.
 - **CPU baseline:** the same algorithm in C++, parallelized with OpenMP on 24 cores and compiled with `-O3`.
 
 ## Performance
