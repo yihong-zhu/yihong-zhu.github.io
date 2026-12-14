@@ -8,7 +8,7 @@ comments: false
 
 ## Overview
 A 2D explicit finite-volume solver for nonlinear heat conduction in silicon, written in C++/OpenMP and CUDA, used to compare a memory-bound stencil on a GPU against a multicore CPU.
-The solver is verified against an analytical decay rate and benchmarked from 7K to 408K grid points.
+The solver is verified against an analytical solution and benchmarked from 7K to 408K grid points.
 
 ## Problem and Method
 The solver integrates $$\frac{\partial u}{\partial t} = \nabla \cdot (\alpha(u) \nabla u)$$ with $$\alpha(u) = \alpha_{300} (300/u)^{4/3}$$, Selberherr's model for silicon, where $$\alpha_{300} = 8.8 \times 10^{-5}\ \text{m}^2/\text{s}$$.
