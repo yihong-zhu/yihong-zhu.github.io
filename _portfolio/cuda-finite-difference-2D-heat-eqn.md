@@ -4,6 +4,7 @@ excerpt: "A simple 2D finite difference solver for the linear heat equation impl
 collection: portfolio
 share: false
 comments: false
+published: false
 ---
 
 ## Overview
