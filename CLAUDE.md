@@ -7,14 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Yihong Zhu's personal academic site (https://yihong-zhu.github.io), built from the [Academic Pages](https://github.com/academicpages/academicpages.github.io) Jekyll template and deployed via GitHub Actions (`.github/workflows/jekyll.yml`). Do not open PRs back to the upstream template repo.
 
 ## Commands
-
-- Install: `bundle install` (if it fails, delete `Gemfile.lock`; use `bundle config set --local path 'vendor/bundle'` for permission errors)
-- Serve locally: `bundle exec jekyll serve -l -H localhost` → http://localhost:4000. Changes to `_config.yml` require a restart.
-- Rebuild minified JS (only after editing `assets/js/_main.js`, `assets/js/theme.js` or plugins): `npm install && npm run build:js` → writes `assets/js/main.min.js`
-- Regenerate default social preview image: `python3 scripts/make-og-image.py` (needs Pillow)
-- Docker alternative: `docker-compose.yaml` + `_config_docker.yml` (`JEKYLL_ENV=docker`)
-
-There is no test or lint suite. In this WSL environment Ruby is installed but Bundler is not, so a full local build may not be possible; to check how a Markdown snippet renders, run it through the `kramdown` + `kramdown-parser-gfm` gems with `input: "GFM"` (the site's parser settings).
+`bundle exec jekyll serve -l -H localhost` runs a local server at http://localhost:4000/ with live reload. However, it does not react to changes in `_config.yml`. 
 
 ## Architecture
 
