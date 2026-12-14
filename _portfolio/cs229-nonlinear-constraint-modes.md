@@ -12,7 +12,11 @@ In substructuring, the constraint mode $$C$$ couples neighboring substructures a
 
 $$u \approx Cq + \mathcal{H}\,(q \otimes q) \qquad \text{or} \qquad u \approx Cq + \mathcal{N}(q)$$
 
-As a test problem, I used the nonlinear heat equation $$\nabla \cdot \left(\kappa(T;\alpha)\nabla T\right) = 0$$ with diffusivity $$\kappa(T;\alpha) = T^\alpha$$, which shares its elliptic structure with structural mechanics. Across a sweep of the nonlinearity strength $$\alpha \in [0, 2]$$, both corrections beat the linear constraint mode, and the neural network was the most accurate.
+As a test problem, I used the nonlinear heat equation with nonlinear diffusivity law:
+
+$$\nabla \cdot \left(\kappa(T;\alpha)\nabla T\right) = 0 \qquad \kappa(T;\alpha) = T^\alpha$$ 
+
+Across a sweep of the nonlinearity strength $$\alpha \in [0, 2]$$, both corrections beat the linear constraint mode, and the neural network was the most accurate.
 
 [Poster (PDF)](/files/CS229_Poster.pdf)
 

@@ -43,12 +43,12 @@ Education
 
 Research Interests
 ======
-- Computational mechanics (fluid and structural mechanics)
-- Physics-based surrogate modeling
-- Reduced-order modeling 
+- Computational Mechanics (Fluid and Structural Mechanics)
+- Reduced-Order Modeling 
+- High Performance Computing
 
 <br>
-<figure style="display: block; width: 65%; margin: 2em auto;">
+<figure style="display: block; width: 70%; margin: 2em auto;">
   <img src="/images/LaJollaShores.jpg" alt="La Jolla Shores Beach 2025">
   <figcaption style="text-align: center;"><em>La Jolla Shores, San Diego, CA (2025)</em></figcaption>
 </figure>
