@@ -13,10 +13,11 @@ Shock Tube
 
 The tube starts with two fluid states separated at $$x = 0$$:
 
-| | Pressure $$p$$ $$(\mathrm{N/m^2})$$ | Density $$\rho$$ $$(\mathrm{kg/m^3})$$ | $$u$$ $$(\mathrm{m/s})$$ | $$v$$ $$(\mathrm{m/s})$$ |
-|---|---|---|---|---|
-| Left ($$L$$) | $$10^5$$ | $$1$$ | $$100$$ | $$0$$ |
-| Right ($$R$$) | $$10^4$$ | $$0.125$$ | $$50$$ | $$0$$ |
+|               | Pressure $$p$$ $$(\mathrm{N/m^2})$$ | Density $$\rho$$ $$(\mathrm{kg/m^3})$$ | $$u$$ $$(\mathrm{m/s})$$ | $$v$$ $$(\mathrm{m/s})$$ |
+|:-------------:|:-----------------------------------:|:--------------------------------------:|:------------------------:|:------------------------:|
+| Left $$(L)$$  | $$10^5$$                            | $$1$$                                  | $$100$$                  | $$0$$                    |
+| Right $$(R)$$ | $$10^4$$                            | $$0.125$$                              | $$50$$                   | $$0$$                    |
+{: style="width: auto; margin: 0 auto 1.5em;"}
 
 ![Shock tube: evolution of pressure, density, and u and v velocity](/images/portfolio/aa214/shock-tube.gif)
 
