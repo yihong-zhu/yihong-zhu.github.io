@@ -11,8 +11,8 @@ comments: false
 ## Overview
 This project compares GPU and CPU performance for a full-order model (FOM) and a hyper-reduced reduced-order model (ROM) of 2D nonlinear heat conduction in silicon.
 
-- On the largest grid ($$2002 \times 202$$, 2.46 million time steps), the GPU FOM is $$14.8\times$$ faster than the 24-core CPU FOM.
-- The hyper-reduced projection-based ROM (HPROM), which uses POD and ECSW, evaluates the residual on only 199 of 400,000 cells. Its time stepping is $$52\times$$ faster than the FOM on the GPU and $$134\times$$ faster on the CPU, with a maximum relative error of $$5.1 \times 10^{-4}$$.
+- On the largest grid ($$2002 \times 202$$, 2.46 million time steps), the GPU FOM is $$10.6\times$$ faster than the 24-core CPU FOM.
+- The hyper-reduced projection-based ROM (HPROM), which uses POD and ECSW, evaluates the residual on only $$0.05 \%$$ of all cells. Its time stepping is $$43\times$$ faster than the FOM on the GPU and $$155\times$$ faster on the CPU, with a maximum relative error of $$5.1 \times 10^{-4}$$.
 - The GPU speeds up the expensive offline stages (FOM snapshots, POD, ECSW training), and hyper-reduction removes the dependence of the online cost on the grid size.
 
 ## Problem Setup
@@ -76,7 +76,7 @@ where $$e$$ indexes cell $$(i,j)$$ and $$V_e \in \mathbb{R}^{1\times r}$$ is the
 
 $$V^\top R(u) \approx \sum_{e\in\tilde{E}} \xi_e\, V_e^\top R_e(u) \qquad \xi_e > 0$$
 
-In structural mechanics, where ECSW was introduced, each entry of $V^\top R$ is the virtual work of the internal forces along one basis vector, a sum of element contributions. Here the analogous quantity is the projection of each cell's residual onto the basis vectors. ECSW approximates this cell-by-cell sum with a sparse set of positive weights, much like a quadrature rule, so every retained cell contributes with the same sign as in the full sum.
+In structural mechanics, where ECSW was introduced, each entry of $$V^\top R$$ is the virtual work of the internal forces along one basis vector, a sum of element contributions. Here the analogous quantity is the projection of each cell's residual onto the basis vectors. ECSW approximates this cell-by-cell sum with a sparse set of positive weights, much like a quadrature rule, so every retained cell contributes with the same sign as in the full sum.
 
 #### Offline training
 The weights are trained on $$n_s$$ snapshots $$q^{(k)} = V^\top(u^{(k)} - u_\mathrm{ref})$$ taken from the FOM. For each cell and snapshot, compute the contribution
@@ -100,6 +100,7 @@ The weighted operator $$[\xi_e V_e^\top]_{e\in\tilde{E}}$$ is precomputed offlin
 
 ## Implementation
 - **FOM, GPU:** one thread per grid point in double precision, with three kernels per step (diffusivity, fused flux and time stepping, BC enforcement) and two buffers swapped between steps.
+- **Diffusivity:** $$(300/u)^{4/3}$$ is computed as `cbrt(300/u)` raised to the fourth power, which is faster than `pow(300.0/u, 4.0/3.0)`.
 - **FOM, CPU baseline:** the same algorithm in C++, parallelized with OpenMP on 24 cores and compiled with `-O3`.
 - **POD:** `cusolverDnDgesvd` on the GPU and `Eigen::BDCSVD` on the CPU.
 - **ECSW training:** the NNLS solver is adapted from [eigen3-nnls](https://github.com/hmatuschek/eigen3-nnls). It is modified to stop as soon as $$\lVert C\xi - d\rVert_2 \le \varepsilon \lVert d\rVert_2$$, and to evaluate the gradient as $$C^\top(d - C\xi)$$ with two matrix-vector products instead of forming the $$N \times N$$ matrix $$C^\top C$$, so only one copy of $$C$$ is stored.
@@ -126,13 +127,13 @@ Each step moves about 40 bytes per grid point (read $$u$$ and $$\alpha$$, write 
 
 | Grid | Steps | CPU per step ($$\mu$$s) | GPU per step ($$\mu$$s) | GPU bandwidth, GB/s (% of peak) | Speedup |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| $$252 \times 27$$ | 38,573 | 74.5 | 8.95 | 30 (13%) | $$8.3\times$$ |
-| $$502 \times 52$$ | 153,976 | 187 | 13.6 | 77 (33%) | $$13.8\times$$ |
-| $$1002 \times 102$$ | 614,946 | 541 | 32.0 | 128 (55%) | $$16.9\times$$ |
-| $$2002 \times 202$$ | 2,458,825 | 1,897 | 128.6 | 127 (54%) | $$14.8\times$$ |
+| $$252 \times 27$$ | 38,573 | 49.4 | 8.13 | 34 (14%) | $$6.1\times$$ |
+| $$502 \times 52$$ | 153,976 | 113 | 10.6 | 98 (42%) | $$10.6\times$$ |
+| $$1002 \times 102$$ | 614,946 | 279 | 20.1 | 204 (87%) | $$13.9\times$$ |
+| $$2002 \times 202$$ | 2,458,825 | 931 | 87.5 | 185 (79%) | $$10.6\times$$ |
 {: style="width: auto; margin: 0 auto 0;"}
 
-- The GPU bandwidth plateaus at about 127 GB/s, roughly 55% of the slice's 233 GB/s peak. On small grids, the fixed cost of launching kernels dominates.
+- On the two larger grids, the GPU reaches 79–87% of the slice's 233 GB/s peak. On small grids, the fixed cost of launching kernels dominates.
 
 ![Time per step vs grid size](/images/portfolio/cuda-heat-fvm/performance_comparison.png)
 
@@ -162,18 +163,18 @@ ECSW is trained with tolerance $$\varepsilon = 10^{-4}$$. The CPU and GPU traini
 
 <figure style="display: block; width: 100%; margin: 2em auto;">
   <img src="/images/portfolio/cuda-heat-fvm/ReducedMesh.png" alt="ECSW reduced mesh">
-  <figcaption style="text-align: center;"><em>The ECSW reduced mesh: sampled cells and their stencil neighbors</em></figcaption>
+  <figcaption style="text-align: center;"><em>The ECSW reduced mesh: sampled cells (inferno color) and their stencil neighbors (green)</em></figcaption>
 </figure>
 
-The table below compares each stage on the CPU and the GPU. The POD, NNLS and HPROM times are the mean of three runs. The NNLS time is the solver only and excludes copying $$C$$ to the GPU, and the HPROM time excludes writing snapshots to disk.
+The table below compares each stage on the CPU and the GPU. The POD and NNLS times are the mean of three runs; the HPROM times are from a single run. The NNLS time is the solver only and excludes copying $$C$$ to the GPU, and the HPROM time excludes writing snapshots to disk.
 
 | Stage | CPU (s) | GPU (s) | Speedup |
 |:---|:---:|:---:|:---:|
-| FOM time stepping (2,458,825 steps) | 4,664.9 | 316.2 | $$14.8\times$$ |
+| FOM time stepping (2,458,825 steps) | 2,288.8 | 215.1 | $$10.6\times$$ |
 | POD | 20.59 | 1.02 | $$20.1\times$$ |
 | ECSW NNLS solve | 3.13 | 1.87 | $$1.7\times$$ |
-| HPROM time stepping (2,458,825 steps) | 34.79 | 6.03 | $$5.8\times$$ |
-| **HPROM vs FOM time stepping speedup** | $$134\times$$ | $$52\times$$ | |
+| HPROM time stepping (2,458,825 steps) | 14.74 | 4.95 | $$3.0\times$$ |
+| **HPROM vs FOM time stepping speedup** | $$155\times$$ | $$43\times$$ | |
 {: style="width: auto; margin: 0 auto 0;"}
 
 The accuracy of the HPROM is measured by the relative error $$\lVert u_\text{FOM} - u_\text{HPROM}\rVert_2 / \lVert u_\text{FOM}\rVert_2$$ at each saved FOM snapshot. The CPU and GPU HPROMs give the same errors.
@@ -184,7 +185,7 @@ The accuracy of the HPROM is measured by the relative error $$\lVert u_\text{FOM
 {: style="width: auto; margin: 0 auto 0;"}
 
 ## Conclusion
-- **FOM and POD:** both offer a lot of independent work, and the SVD performs many operations on each entry it loads, so the GPU gives large speedups ($$15$$–$$20\times$$).
+- **FOM and POD:** both offer a lot of independent work, and the SVD performs many operations on each entry it loads, so the GPU gives large speedups ($$10.6\times$$ for the FOM and $$20\times$$ for the POD).
 - **ECSW NNLS:** the matrix is just as large, but each iteration reads all of $$C$$ to perform only a few operations per entry, and the iterations run one after another. The solve is limited by memory bandwidth, and the GPU slice's bandwidth is similar to the CPU node's, so the speedup is only $$1.7\times$$.
 - **HPROM:** hyper-reduction leaves so little work per step that the GPU cannot be filled. Its performance depends on removing overheads such as per-step kernel launches, which is why the time loop runs in a single fused kernel.
 - **Overall:** the GPU and the ROM complement each other. The GPU accelerates the expensive offline stages, while hyper-reduction makes the online cost independent of the grid size, which gives the largest speedup of all over the FOM.
