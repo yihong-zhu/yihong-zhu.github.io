@@ -1,5 +1,5 @@
 ---
-title: "2D Compressible Navier Stokes with Finite Volume Method"
+title: "2D Finite Volume Solver for Compressible Navier-Stokes Equations"
 excerpt: "A 2D vertex-based finite volume solver for the compressible Navier-Stokes equations <br/>"
 collection: portfolio
 share: false
