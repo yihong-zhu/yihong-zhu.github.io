@@ -135,7 +135,10 @@ Each step moves about 40 bytes per grid point (read $$u$$ and $$\alpha$$, write 
 
 - On the two larger grids, the GPU reaches 79–87% of the slice's 233 GB/s peak. On small grids, the fixed cost of launching kernels dominates.
 
-![Time per step vs grid size](/images/portfolio/cuda-heat-fvm/performance_comparison.png)
+<figure style="display: block; width: 80%; margin: 2em auto;">
+  <img src="/images/portfolio/cuda-heat-fvm/performance_comparison.png" alt="performance comparison">
+  <figcaption style="text-align: center;"><em>Time per step vs. number of cells</em></figcaption>
+</figure>
 
 ### POD Basis Construction
 All ROM results are on the $$2002 \times 202$$ grid. The POD computation is performed on the snapshot matrix $$S\in\mathbb{R}^{N\times m}$$.
@@ -144,7 +147,7 @@ This is justified since the solution changes rapidly at the start and slowly at 
 
 The cumulative energy of the singular values determines the basis size $$r = 11$$ (dashed line):
 
-<figure style="display: block; width: 100%; margin: 2em auto;">
+<figure style="display: block; width: 80%; margin: 2em auto;">
   <img src="/images/portfolio/cuda-heat-fvm/singular_values_plot.png" alt="Cumulative singular value energy">
   <figcaption style="text-align: center;"><em>Cumulative energy of the POD singular values</em></figcaption>
 </figure>
