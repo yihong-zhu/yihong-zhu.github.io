@@ -63,3 +63,12 @@ Incident Shock Angle: measured $$37.204^\circ$$, exact $$37.210^\circ$$
   <img src="/images/portfolio/cfd-fvm/ramp.png" alt="Supersonic ramp: pressure field">
   <figcaption style="text-align: center;"><em>Supersonic ramp: pressure field</em></figcaption>
 </figure>
+
+Christmas Tree Vortex Shedding
+=====
+Free-stream Mach number $$M_\infty = 0.2$$ and $$Re = 150$$ based on tree height. This is This is computed using linear reconstruction with the Venkatakrishnan slope limiter on a symmetric triangulated mesh, using the Navier-Stokes equations.
+<figure style="display: block; width: 100%; margin: 2em auto;">
+  <video src="/images/portfolio/cfd-fvm/tree_flow.mp4" autoplay loop muted playsinline controls style="width: 100%;"></video>
+  <figcaption style="text-align: center;"><em>The amazing aurora effect is postprocessed by GPT Astra 6.3</em></figcaption>
+</figure>
+
