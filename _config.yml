@@ -232,6 +232,11 @@ collections:
   portfolio:
     output: true
     permalink: /:collection/:path/
+    order: # display order on the Projects page; unlisted files go at the end
+      - cfd-2D-NavierStoke.md
+      - cuda-finite-volume-2D-heat-eqn.md
+      - cs229-nonlinear-constraint-modes.md
+      - rpl-nozzle-onboarding-project.md
   talks:
     output: false # plain list only: no individual pages
     permalink: /:collection/:path/

@@ -1,6 +1,6 @@
 ---
-title: "CUDA - 2D Finite-Volume Solver for Nonlinear Heat Conduction with Hyper-Reduced ROM"
-excerpt: "A 2D solver for heat conduction in silicon with temperature-dependent diffusivity, accelerated with CUDA and a hyper-reduced ECSW ROM"
+title: "2D Nonlinear Heat Conduction Solver in CUDA/OpenMP with Hyper-Reduced ROM"
+excerpt: "A 2D finite volume solver for heat conduction in silicon with nonlinear diffusivity, accelerated with CUDA and a hyper-reduced (ECSW) reduced-order model"
 collection: portfolio
 share: false
 comments: false

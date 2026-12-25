@@ -1,6 +1,6 @@
 ---
-title: "CUDA - 2D Finite Volume Solver for Compressible Navier-Stokes Equations"
-excerpt: "A 2D vertex-based finite volume solver for the compressible Navier-Stokes equations in C++/CUDA <br/>"
+title: "2D Compressible Navier-Stokes Solver in CUDA/OpenMP"
+excerpt: "A 2D vertex-based finite volume solver for the compressible Navier-Stokes equations on unstructred meshes in CUDA/OpenMP <br/>"
 collection: portfolio
 share: false
 comments: false
